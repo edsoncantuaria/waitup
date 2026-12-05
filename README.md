@@ -65,7 +65,7 @@ cargo clippy --all-targets -- -D warnings
 cargo test
 ```
 
-Design decisions and the reference projects are in [docs/decisions.md](docs/decisions.md).
+Landing page: [docs/site](docs/site). Design decisions and the reference projects are in [docs/decisions.md](docs/decisions.md).
 
 ## License
 
