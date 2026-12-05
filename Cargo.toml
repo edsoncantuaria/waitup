@@ -1,0 +1,19 @@
+[package]
+name = "waitup"
+version = "0.1.0"
+edition = "2024"
+description = "Wait for a TCP port or an HTTP URL to be ready, then exit. For Docker Compose, CI and deploy scripts."
+license = "MIT"
+readme = "README.md"
+keywords = ["cli", "healthcheck", "docker", "ci", "wait"]
+categories = ["command-line-utilities"]
+
+[dependencies]
+clap = { version = "4.6.10", default-features = false, features = ["std", "help", "usage", "error-context", "suggestions"] }
+ureq = "2"
+
+[profile.release]
+lto = true
+codegen-units = 1
+strip = true
+panic = "abort"
