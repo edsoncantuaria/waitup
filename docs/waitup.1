@@ -1,0 +1,54 @@
+.TH WAITUP 1 "2026-12-14" "waitup 0.1.0" "User Commands"
+.SH NAME
+waitup \- wait for a TCP port or HTTP endpoint to become ready
+.SH SYNOPSIS
+.B waitup tcp
+.I host:port
+[\fB\-t\fR \fIduration\fR] [\fB\-i\fR \fIduration\fR] [\fB\-q\fR] [\fB\-\-lang\fR \fIlang\fR]
+.br
+.B waitup http
+.I url
+[\fB\-\-expect\-status\fR \fIcodes\fR] [\fB\-\-follow\-redirects\fR] [flags]
+.SH DESCRIPTION
+.B waitup
+probes the target until it is ready or the timeout passes, then exits.
+The exit code is the contract; chain with
+.B &&
+to gate a command:
+.PP
+.RS
+waitup tcp db:5432 \-\-timeout 30s && ./app
+.RE
+.SH OPTIONS
+.TP
+.BR \-t ", " \-\-timeout " " \fIduration\fR
+Give up after this long (500ms, 5s, 2m, or bare seconds). Default 30s.
+.TP
+.BR \-i ", " \-\-interval " " \fIduration\fR
+Pause between attempts. Default 500ms.
+.TP
+.BR \-\-expect\-status " " \fIcodes\fR
+HTTP only: comma-separated statuses that count as ready.
+Default: any 2xx or 3xx.
+.TP
+.B \-\-follow\-redirects
+HTTP only: follow redirects instead of accepting the 3xx itself.
+.TP
+.BR \-q ", " \-\-quiet
+Print nothing.
+.TP
+.BR \-\-lang " " \fIlang\fR
+Message language: en, pt-BR or es. Default: from LANG.
+.SH EXIT STATUS
+.TP
+.B 0
+Ready.
+.TP
+.B 2
+Timeout.
+.TP
+.B 1
+Usage error.
+.SH SEE ALSO
+.BR curl (1),
+.BR nc (1)

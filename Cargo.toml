@@ -1,0 +1,19 @@
+[package]
+name = "waitup"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.74"
+description = "Wait for a TCP port or an HTTP endpoint to become ready, then exit 0. Built for Docker Compose, CI scripts and VPS deploys."
+license = "MIT"
+repository = "https://github.com/edsoncantuaria/waitup"
+keywords = ["cli", "tcp", "http", "healthcheck", "docker"]
+categories = ["command-line-utilities"]
+
+[dependencies]
+clap = { version = "4.5", features = ["wrap_help"] }
+ureq = { version = "3", default-features = false, features = ["rustls"] }
+
+[profile.release]
+strip = true
+lto = true
+codegen-units = 1

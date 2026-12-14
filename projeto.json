@@ -1,0 +1,17 @@
+{
+  "nome": "waitup",
+  "slug": "waitup",
+  "descricao": "CLI em Rust que espera uma porta TCP ou um endpoint HTTP ficar pronto e sai com código 0 (2 em timeout, 1 em erro de uso), para Docker Compose, CI e VPS. Help e mensagens em en, pt-BR e es.",
+  "paleta": [
+    "#1A1508 CRT âmbar (fundo das capturas e do README)",
+    "#FFB000 âmbar (texto principal do terminal)",
+    "#A67300 âmbar baixo (texto secundário)",
+    "#FFD56A cursor (destaque e prompt)"
+  ],
+  "fontes": ["IBM Plex Mono (capturas e exemplos; o CLI usa a fonte do terminal)"],
+  "forma": "man page / terminal CRT âmbar: banner ASCII curto, saída real do binário, códigos de saída em tabela; sem interface gráfica",
+  "navegacao": "subcomandos tcp e http com --help localizado; README em inglês com resumos pt-BR e es",
+  "anti_padrao": ["dark verde do site", "figlet barulhento", "scanline 8-bit em excesso", "emoji decorativo", "benchmark inventado"],
+  "campo": "CRT âmbar #1A1508 dominante nas capturas, âmbar #FFB000 como tinta única",
+  "layout": "Forma: terminal CRT âmbar e man page; Navegação: subcomandos tcp/http; Anti-padrão: dark verde, figlet, emoji; Campo: #1A1508 com tinta #FFB000; CLI Rust com clap e ureq (rustls); animação-assinatura: nenhuma — o cursor espera e o processo sai, o código de saída é a interface"
+}
